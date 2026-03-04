@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Build your PC — SetupPro') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== ГЕРО-БАННЕР ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>{{ _('Build your ideal computer') }}</h1>
+        <p>{{ _('Choose components for your tasks — games, work, streaming or study') }}</p>
+    </div>
+</section>
+
+<div class="container" style="padding:60px 0;">
+    <div class="build-container"> <!-- Используем класс -->
+        <h2 style="text-align:center; margin-bottom:30px; color:var(--dark);">{{ _('Choose Components') }}</h2>
+
+        <!-- Интерактивная таблица сборки -->
+        <div id="buildTable" style="width:100%;">
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('CPU') }}</strong>
+                <div id="cpuSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('cpu')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('GPU') }}</strong>
+                <div id="gpuSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('gpu')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('RAM') }}</strong>
+                <div id="ramSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('ram')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('Motherboard') }}</strong>
+                <div id="motherboardSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('motherboard')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('SSD') }}</strong>
+                <div id="ssdSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('ssd')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('PSU') }}</strong>
+                <div id="psuSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('psu')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('Cooler') }}</strong>
+                <div id="coolerSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('cooler')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+            <div style="display: grid; grid-template-columns: 200px 1fr 150px; gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                <strong>{{ _('Case') }}</strong>
+                <div id="caseSelection" style="color:var(--text-light);">{{ _('Select Component') }}</div>
+                <button class="btn" onclick="openComponentModal('case')" style="padding:8px 12px; font-size:0.9rem;">{{ _('Select') }}</button>
+            </div>
+        </div>
+
+        <!-- Итоговая цена -->
+        <div style="text-align:center; margin-top:30px; padding:20px; border-top:2px solid var(--primary); font-size:1.3rem; font-weight:bold; color:var(--primary);">
+            {{ _('Total') }}: <span id="totalPrice">0</span> ₸
+        </div>
+
+        <!-- Кнопка сохранения сборки -->
+        <div style="text-align:center; margin-top:20px;">
+            <button id="saveBuildBtn" class="btn" style="background: linear-gradient(to right, var(--primary), var(--primary-light));">
+                <i class="fas fa-save"></i> {{ _('Save this build') }}
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Модальное окно для выбора компонентов -->
+<div id="componentModal" class="modal" style="display:none;">
+    <div class="modal-content" style="max-width:800px; width:90%;">
+        <span class="close-btn" onclick="closeComponentModal()">&times;</span>
+        <h2 id="modalTitle" style="text-align: center; margin-bottom: 20px;">{{ _('Select Component') }}</h2>
+        <div id="componentsList" style="max-height:400px; overflow-y:auto;">
+            <!-- Компоненты будут подгружены сюда через JavaScript -->
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+let selectedComponents = {
+    'cpu': null,
+    'gpu': null,
+    'ram': null,
+    'motherboard': null,
+    'ssd': null,
+    'psu': null,
+    'cooler': null,
+    'case': null
+};
+
+function openComponentModal(componentType) {
+    document.getElementById('modalTitle').textContent = `{{ _('Select') }} ${componentType.toUpperCase()}`;
+    fetch(`/api/components/${componentType}`)
+        .then(response => response.json())
+        .then(components => {
+            const list = document.getElementById('componentsList');
+            list.innerHTML = '';
+            components.forEach(comp => {
+                const div = document.createElement('div');
+                div.style.padding = '15px';
+                div.style.borderBottom = '1px solid var(--border)';
+                div.style.cursor = 'pointer';
+                div.innerHTML = `
+                    <strong>${comp.name}</strong><br>
+                    <small style="color:var(--text-light);">${comp.specs}</small><br>
+                    <span style="color:var(--primary); font-weight:bold;">${comp.price} ₸</span>
+                `;
+                div.onclick = () => {
+                    selectComponent(componentType, comp);
+                    closeComponentModal();
+                };
+                list.appendChild(div);
+            });
+            document.getElementById('componentModal').style.display = 'flex';
+        })
+        .catch(error => {
+            showNotification('{{ _("Error loading components") }}');
+            console.error('Error:', error);
+        });
+}
+
+function closeComponentModal() {
+    document.getElementById('componentModal').style.display = 'none';
+}
+
+function selectComponent(type, component) {
+    selectedComponents[type] = component;
+    document.getElementById(`${type}Selection`).innerHTML = `
+        <strong>${component.name}</strong><br>
+        <small style="color:var(--text-light);">${component.price} ₸</small>
+    `;
+    updateTotalPrice();
+}
+
+function updateTotalPrice() {
+    let total = 0;
+    for (const comp of Object.values(selectedComponents)) {
+        if (comp) {
+            total += comp.price;
+        }
+    }
+    document.getElementById('totalPrice').textContent = total.toFixed(2);
+}
+
+document.getElementById('saveBuildBtn')?.addEventListener('click', () => {
+    const selected = Object.values(selectedComponents).filter(comp => comp !== null);
+    if (selected.length === 0) {
+        showNotification('{{ _("Select at least one component") }}');
+        return;
+    }
+
+    const parts = selected.map(item => {
+        const firstWord = item.name.split(' ')[0];
+        return firstWord.length > 12 ? firstWord.substring(0,12) + '…' : firstWord;
+    });
+    const buildName = `{{ _('Build') }}: ${parts.join(' + ')}`;
+    const totalPrice = selected.reduce((sum, item) => sum + item.price, 0);
+
+    const saveToFavorites = confirm('{{ _("Save to favorites?") }}\n({{ _("Cancel — Add to cart") }})');
+
+    const url = saveToFavorites ? '/api/favorites' : '/api/cart';
+    fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            product: buildName,
+            price: totalPrice,
+            category: 'build'
+        })
+    })
+    .then(res => res.json())
+    .then(result => {
+        if (result.status === 'success') {
+            showNotification(saveToFavorites
+                ? '{{ _("✅ Build saved to favorites!") }}'
+                : '{{ _("✅ Build added to cart!") }}');
+        } else {
+            showNotification(result.message || '{{ _("Save error") }}');
+        }
+    })
+    .catch(() => {
+        showNotification('{{ _("Connection error") }}');
+    });
+});
+</script>
+{% endblock %}

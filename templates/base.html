@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ _('SetupPro') }}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- НОВОЕ: Увеличение изображений экспертов и популярных сборок --- */
+        /* Применяется к изображениям в карточках экспертов на главной и других страницах */
+        .expert-photo {
+            width: 150px; /* Увеличено с 120px */
+            height: 150px; /* Увеличено с 120px */
+            object-fit: cover; /* Сохраняет пропорции и обрезает */
+        }
+
+        /* Применяется к изображениям в карточках популярных сборок на главной */
+        .recommendation-image img {
+            max-width: 90%; /* Увеличено с 80% */
+            max-height: 250px; /* Увеличено с 200px */
+            object-fit: contain; /* Сохраняет пропорции */
+        }
+
+        /* (Опционально) Можно увеличить и изображения в карточках периферии/гаджетов, если они отображаются как популярные сборки */
+        .recommendation-card .recommendation-image img {
+            max-width: 90%;
+            max-height: 250px; /* Увеличено с 200px */
+            object-fit: contain;
+        }
+
+        /* Переопределяем размеры для темной темы, если нужно особое поведение */
+        body.dark-theme .expert-photo,
+        body.dark-theme .recommendation-image img {
+            /* Можно добавить border-radius или box-shadow для контраста в темной теме */
+            border-radius: 8px;
+        }
+
+        /* --- Конец новых стилей --- */
+
+        /* ===== УБИРАЕМ ПОДЧЁРКИВАНИЯ, ОСТАВЛЯЕМ КОНТУРЫ ===== */
+        /* Убираем подчёркивание у ссылок */
+        a {
+            text-decoration: none !important;
+            border-bottom: none !important;
+        }
+
+        a:hover,
+        a:focus,
+        a:active {
+            text-decoration: none !important;
+            border-bottom: none !important;
+        }
+
+        /* Убираем подчёркивание у кнопок */
+        button {
+            text-decoration: none !important;
+        }
+
+        button:hover,
+        button:focus,
+        button:active {
+            text-decoration: none !important;
+        }
+
+        /* Убираем псевдоэлементы, которые могут рисовать линии */
+        a::before,
+        a::after {
+            display: none !important;
+        }
+
+        .expert-card a::before,
+        .expert-card a::after {
+            display: none !important;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-top">
+            <a href="{{ url_for('index') }}" class="logo">{{ _('Setup') }}<span>{{ _('Pro') }}</span></a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="{{ _('Search for products...') }}...">
+            </div>
+
+            <div class="user-actions">
+                {% if session.user_name %}
+                    <a href="{{ url_for('orders_history') }}">{{ session.user_name }}</a>
+                    <a href="{{ url_for('logout') }}">{{ _('Logout') }}</a>
+                {% else %}
+                    <a href="#" onclick="openLoginModal()">{{ _('Login') }}</a>
+                {% endif %}
+                <a href="{{ url_for('favorites_page') }}"><i class="fas fa-heart"></i></a>
+                <a href="{{ url_for('cart_page') }}"><i class="fas fa-shopping-cart"></i></a>
+                <!-- НОВОЕ: Кнопка переключения темы -->
+                <a href="#" id="themeToggle" style="font-size: 1.2em; margin-left: 15px;">
+                    <i class="fas fa-moon"></i> <!-- Иконка луны по умолчанию -->
+                </a>
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}">{{ _('Home') }}</a></li>
+                <li><a href="{{ url_for('build') }}">{{ _('Build PC') }}</a></li>
+                <li><a href="{{ url_for('prebuilt') }}">{{ _('Prebuilt PCs') }}</a></li>
+                <li><a href="{{ url_for('peripherals') }}">{{ _('Peripherals') }}</a></li>
+                <li><a href="{{ url_for('gadgets') }}">{{ _('Gadgets') }}</a></li>
+                <li><a href="{{ url_for('experts') }}">{{ _('Experts') }}</a></li> <!-- Возвращено -->
+                <li><a href="{{ url_for('orders_history') }}">{{ _('Orders') }}</a></li> <!-- Оставлено, если нужно -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>{{ _('SetupPro') }}</h3>
+                    <p>{{ _('Your reliable assistant in the world of technology.') }}</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>{{ _('Navigation') }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">{{ _('Home') }}</a></li>
+                        <li><a href="{{ url_for('build') }}">{{ _('Build PC') }}</a></li>
+                        <li><a href="{{ url_for('prebuilt') }}">{{ _('Prebuilt PCs') }}</a></li>
+                        <li><a href="{{ url_for('peripherals') }}">{{ _('Peripherals') }}</a></li>
+                        <li><a href="{{ url_for('gadgets') }}">{{ _('Gadgets') }}</a></li>
+                        <li><a href="{{ url_for('experts') }}">{{ _('Experts') }}</a></li> <!-- Возвращено -->
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>{{ _('Contacts') }}</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">{{ _('Support') }}</a></li>
+                        <li><a href="#">{{ _('Email: info@setuppro.kz') }}</a></li>
+                        <li><a href="#">{{ _('Phone: +7 (777) 777 77 77') }}</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 {{ _('SetupPro') }}. {{ _('All rights reserved.') }}
+            </div>
+        </div>
+    </footer>
+
+    <!-- Переключатель языков -->
+    <div class="language-switcher" style="position: fixed; top: 10px; right: 10px; z-index: 1001; background: white; padding: 5px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <a href="{{ url_for('set_locale', language='en') }}" style="margin: 0 3px;">EN</a>
+        <a href="{{ url_for('set_locale', language='ru') }}" style="margin: 0 3px;">RU</a>
+        <a href="{{ url_for('set_locale', language='kk') }}" style="margin: 0 3px;">KZ</a>
+        <a href="{{ url_for('set_locale', language='tr') }}" style="margin: 0 3px;">TR</a>
+    </div>
+
+    <!-- Модальное окно для входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h2>{{ _('Login / Register') }}</h2>
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="email">{{ _('Email') }}</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">{{ _('Password') }}</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn">{{ _('Login') }}</button>
+                <p>{{ _('No account?') }} <a href="#" onclick="showRegisterForm()">{{ _('Register') }}</a></p>
+            </form>
+            <form id="registerForm" style="display:none;">
+                <div class="form-group">
+                    <label for="regName">{{ _('Name') }}</label>
+                    <input type="text" id="regName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">{{ _('Email') }}</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">{{ _('Password') }}</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn">{{ _('Register') }}</button>
+                <p>{{ _('Already have an account?') }} <a href="#" onclick="showLoginForm()">{{ _('Login') }}</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    {% block scripts %}{% endblock %}
+    <script>
+        // --- НОВОЕ: Код для переключения темы ---
+
+        // Функция для переключения темы
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            // Сохраняем предпочтение пользователя в localStorage
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+            // Обновляем иконку
+            const icon = document.querySelector('#themeToggle i');
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Находим кнопку переключения темы и добавляем обработчик
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function(e) {
+                    e.preventDefault(); // Предотвращаем переход по ссылке
+                    toggleTheme();
+                });
+            }
+
+            // Проверяем сохраненную тему при загрузке страницы
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+            // Если тема сохранена в localStorage, используем её
+            if (savedTheme) {
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    // Обновляем иконку на солнце, если темная тема включена
+                    const icon = document.querySelector('#themeToggle i');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            } else {
+                // Если тема не сохранена, проверяем системные настройки
+                if (prefersDarkScheme.matches) {
+                    document.body.classList.add('dark-theme');
+                    const icon = document.querySelector('#themeToggle i');
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+        });
+
+        // --- Конец нового кода ---
+
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function showRegisterForm() {
+            document.getElementById('authForm').style.display = 'none';
+            document.getElementById('registerForm').style.display = 'block';
+        }
+
+        function showLoginForm() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('authForm').style.display = 'block';
+        }
+
+        function showNotification(message) {
+            // Проверяем, существует ли уже уведомление
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove(); // Удаляем предыдущее, если оно есть
+            }
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 3000); // Удаляем через 3 секунды
+        }
+
+        document.getElementById('authForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(formData))
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showNotification('{{ _("Login successful!") }}');
+                    location.reload();
+                } else {
+                    showNotification(data.message);
+                }
+            });
+        });
+
+        document.getElementById('registerForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            fetch('/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(formData))
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    showNotification('{{ _("Registration successful!") }}');
+                    showLoginForm();
+                } else {
+                    showNotification(data.message);
+                }
+            });
+        });
+
+        // --- ИЗМЕНЕНО: Обработчик для кнопок "Добавить в корзину" ---
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Получаем данные из атрибутов кнопки
+                const product = btn.getAttribute('data-product');
+                const price = parseFloat(btn.getAttribute('data-price'));
+                const category = btn.getAttribute('data-category');
+
+                // Отправляем запрос на сервер
+                fetch('/api/cart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        product: product,
+                        price: price,
+                        category: category,
+                        // quantity: 1 // Можно передать количество, если нужно
+                    })
+                })
+                .then(response => response.json()) // Преобразуем ответ в JSON
+                .then(data => {
+                    // Вызываем showNotification с сообщением от сервера
+                    showNotification(data.message || 'Товар добавлен в корзину!'); // Выводим сообщение от сервера или стандартное
+                })
+                .catch(error => {
+                    // Обработка ошибок сети или других проблем
+                    console.error('Ошибка при добавлении в корзину:', error);
+                    showNotification('Произошла ошибка при добавлении в корзину.');
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>

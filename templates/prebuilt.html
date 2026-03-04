@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Prebuilt PCs from SetupPro') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== ГЕРО-БАННЕР ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>{{ _('Prebuilt PCs from SetupPro') }}</h1>
+        <p>{{ _('Only verified and ready-to-work builds for any tasks') }}</p>
+    </div>
+</section>
+
+<div class="container" style="padding:60px 0;">
+
+    <!-- Игровые ПК -->
+    {% if game_pcs %}
+    <h2 style="text-align: center; margin-bottom: 30px; color: var(--dark);">{{ _('Gaming PCs') }}</h2>
+    <div class="recommendations-grid">
+        {% for pc in game_pcs %}
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <!-- ИСПРАВЛЕНО: используем url_for для статических файлов -->
+                <img src="{{ url_for('static', filename='images/' + pc.image_url) if pc.image_url else 'https://via.placeholder.com/300x200' }}" alt="{{ pc.name }}">
+                <!-- ОТЛАДКА: выводим путь к изображению -->
+                <!-- <p style="font-size: 0.8em; color: gray;">DEBUG IMG: {{ pc.image_url }}</p> -->
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ pc.name }}</h3>
+                <p class="recommendation-price">{{ pc.price }} ₸</p>
+                <p>{{ pc.description }}</p>
+                <button class="add-to-favorites"
+                        data-product="{{ pc.name }}"
+                        data-price="{{ pc.price }}"
+                        data-category="prebuilt">
+                    {{ _('Add to Favorites') }}
+                </button>
+                <button class="add-to-cart"
+                        data-product="{{ pc.name }}"
+                        data-price="{{ pc.price }}"
+                        data-category="prebuilt">
+                    {{ _('Add to Cart') }}
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <!-- Отладочное сообщение, можно удалить позже -->
+        <p style="text-align: center; color: var(--text-light);">DEBUG: No 'game' PCs found in DB query.</p>
+    {% endif %}
+
+    <!-- Офисные ПК -->
+    {% if work_pcs %}
+    <h2 style="text-align: center; margin: 50px 0 30px; color: var(--dark);">{{ _('Office PCs') }}</h2>
+    <div class="recommendations-grid">
+        {% for pc in work_pcs %}
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <!-- ИСПРАВЛЕНО: используем url_for для статических файлов -->
+                <img src="{{ url_for('static', filename='images/' + pc.image_url) if pc.image_url else 'https://via.placeholder.com/300x200' }}" alt="{{ pc.name }}">
+                <!-- ОТЛАДКА: выводим путь к изображению -->
+                <!-- <p style="font-size: 0.8em; color: gray;">DEBUG IMG: {{ pc.image_url }}</p> -->
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ pc.name }}</h3>
+                <p class="recommendation-price">{{ pc.price }} ₸</p>
+                <p>{{ pc.description }}</p>
+                <button class="add-to-favorites"
+                        data-product="{{ pc.name }}"
+                        data-price="{{ pc.price }}"
+                        data-category="prebuilt">
+                    {{ _('Add to Favorites') }}
+                </button>
+                <button class="add-to-cart"
+                        data-product="{{ pc.name }}"
+                        data-price="{{ pc.price }}"
+                        data-category="prebuilt">
+                    {{ _('Add to Cart') }}
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <!-- Отладочное сообщение, можно удалить позже -->
+        <p style="text-align: center; color: var(--text-light);">DEBUG: No 'work' PCs found in DB query.</p>
+    {% endif %}
+
+</div>
+{% endblock %}

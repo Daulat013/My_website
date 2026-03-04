@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Komponentler | SetupPro{% endblock %}
+
+{% block content %}
+<section style="padding:20px;">
+    <h1>Bilgisayar Komponentleri</h1>
+    
+    <!-- Фильтр по типу -->
+    <div style="margin:20px 0;">
+        <button onclick="filterType('all')">Hepsi</button>
+        <button onclick="filterType('cpu')">CPU</button>
+        <button onclick="filterType('gpu')">GPU</button>
+        <button onclick="filterType('ram')">RAM</button>
+        <button onclick="filterType('motherboard')">Anakart</button>
+        <button onclick="filterType('ssd')">SSD</button>
+        <button onclick="filterType('psu')">PSU</button>
+        <button onclick="filterType('cooler')">Soğutucu</button>
+        <button onclick="filterType('case')">Kasa</button>
+        <button onclick="filterType('mouse')">Mouse</button>
+        <button onclick="filterType('keyboard')">Klavye</button>
+        <button onclick="filterType('monitor')">Monitor</button>
+        <button onclick="filterType('gadget')">Gadget</button>
+    </div>
+
+    <div id="components-list" style="display:flex; flex-wrap:wrap; gap:20px;">
+        {% for comp in components %}
+        <div class="comp-card" data-type="{{ comp.type }}" style="border:1px solid #ccc; border-radius:10px; width:250px; padding:10px; text-align:center;">
+            <img src="/static/images/{{ comp.image_url }}" alt="{{ comp.name }}" style="width:100%; height:150px; object-fit:cover; border-radius:5px;">
+            <h3>{{ comp.name }}</h3>
+            <p>{{ comp.brand }}</p>
+            <p>{{ comp.description }}</p>
+            <p><strong>{{ comp.price }}₸</strong></p>
+            <button onclick="addToCart('{{ comp.id }}', '{{ comp.name }}')">Sepete Ekle</button>
+            <button onclick="addToFavorites('{{ comp.id }}', '{{ comp.name }}')" style="margin-top:5px;">♥ Favorilere Ekle</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<script>
+    function filterType(type) {
+        const cards = document.querySelectorAll('.comp-card');
+        cards.forEach(card => {
+            if(type === 'all' || card.dataset.type === type) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Функции добавления в корзину и избранное
+    function addToCart(id, name) {
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        if(!cart.includes(id)) {
+            cart.push(id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCounts();
+            showAlert(name + " sepete eklendi!");
+        } else {
+            showAlert(name + " zaten sepette!");
+        }
+    }
+
+    function addToFavorites(id, name) {
+        let fav = JSON.parse(localStorage.getItem('favorites') || '[]');
+        if(!fav.includes(id)) {
+            fav.push(id);
+            localStorage.setItem('favorites', JSON.stringify(fav));
+            updateCounts();
+            showAlert(name + " favorilere eklendi!");
+        } else {
+            showAlert(name + " zaten favorilerde!");
+        }
+    }
+</script>
+{% endblock %}

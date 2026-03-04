@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sepet{% endblock %}
+
+{% block content %}
+<div class="hero" style="background: linear-gradient(135deg, #3498db, #2c3e50); color:white; padding:100px 0;">
+    <div class="container" style="text-align:center;">
+        <h1 style="font-size:3.5rem;">Sepetiniz</h1>
+        <p style="font-size:1.4rem;">Burada satın almak istediğiniz öğeleri yönetebilirsiniz</p>
+    </div>
+</div>
+
+<div class="container" style="padding:60px 0;">
+    {% if cart_items %}
+        <div class="recommendations-grid">
+            {% for item in cart_items %}
+            <div class="recommendation-card">
+                <div class="recommendation-image">
+                    <img src="https://via.placeholder.com/300x200?text={{ item.product[:10] }}" alt="{{ item.product }}">
+                </div>
+                <div class="recommendation-info">
+                    <h3 class="recommendation-title">{{ item.product }}</h3>
+                    <p class="recommendation-price">{{ item.price }} ₸</p>
+                    <p>Adet: {{ item.quantity }}</p>
+                    <button class="add-to-favorites" onclick="removeFromCart({{ item.id }})">Sepetten kaldır</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align:center; padding:60px; background:white; border-radius:12px; box-shadow:var(--shadow);">
+            <h2 style="color:#2c3e50;">Sepet boş</h2>
+            <p style="color:#7f8c8d; margin:20px 0;">Sepete ekleyin, burada görebilirsiniz.</p>
+            <a href="{{ url_for('checkout') }}" class="btn" style="padding:16px; font-size:1.2rem;">Sipariş ver</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function removeFromCart(cartId) {
+    fetch(`/api/cart/${cartId}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                showNotification('Ürün sepetten kaldırıldı');
+                location.reload();
+            } else {
+                showNotification('Kaldırma hatası');
+            }
+        });
+}
+</script>
+{% endblock %}

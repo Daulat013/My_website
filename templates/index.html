@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ _('SetupPro | Build your ideal setup') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== ГЕРО-БАННЕР ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>{{ _('Build your ideal computer') }}</h1>
+        <p>{{ _('Choose components for your tasks — gaming, work, streaming, or study') }}</p>
+    </div>
+</section>
+
+<!-- ===== КАТЕГОРИИ (КНОПКИ) ===== -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">{{ _('Start with category selection') }}</h2> <!-- Пометка добавлена -->
+        <div class="categories-grid">
+            <a href="/build" class="category-card">
+                <i class="fas fa-microchip"></i>
+                <h3>{{ _('Build PC') }}</h3>
+            </a>
+            <a href="/prebuilt" class="category-card">
+                <i class="fas fa-desktop"></i>
+                <h3>{{ _('Prebuilt PCs') }}</h3>
+            </a>
+            <a href="/peripherals" class="category-card">
+                <i class="fas fa-keyboard"></i>
+                <h3>{{ _('Peripherals') }}</h3>
+            </a>
+            <a href="/gadgets" class="category-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>{{ _('Gadgets') }}</h3>
+            </a>
+            <a href="/experts" class="category-card">
+                <i class="fas fa-user-tie"></i>
+                <h3>{{ _('Experts') }}</h3>
+            </a>
+            <a href="#" class="category-card" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+                <i class="fas fa-headset"></i>
+                <h3>{{ _('Support') }}</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== НАШИ ЭКСПЕРТЫ (ТОЛЬКО 4) ===== -->
+<section class="section" id="experts">
+    <div class="container">
+        <h2 class="section-title">{{ _('Our Experts') }}</h2>
+        <div class="experts-grid">
+            {% for expert in experts %}
+            <a href="{{ url_for('expert_detail', id=expert.id) }}" class="expert-card">
+                <img src="{{ url_for('static', filename='images/' + expert.photo_url) if expert.photo_url else 'https://randomuser.me/api/portraits/men/32.jpg' }}" alt="{{ expert.name }}" class="expert-photo">
+                <h3 class="expert-name">{{ expert.name }}</h3>
+                <p class="expert-bio">{{ expert.short_bio }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ===== ПОПУЛЯРНЫЕ СБОРКИ (НОВАЯ СЕКЦИЯ - 4 штуки) ===== -->
+
+<section class="section" id="popular-builds">
+    <div class="container">
+        <h2 class="section-title">{{ _('Popular Prebuilt PCs') }}</h2> <!-- Пометка добавлена -->
+        <div class="recommendations-grid">
+            {% for build in popular_builds %}
+            <div class="recommendation-card">
+                <div class="recommendation-image">
+                    <img src="{{ url_for('static', filename='images/' + build.image_url) if build.image_url else 'https://via.placeholder.com/300x200' }}" alt="{{ build.name }}">
+                </div>
+                <div class="recommendation-info">
+                    <h3 class="recommendation-title">{{ build.name }}</h3>
+                    <p class="recommendation-price">{{ build.price }} ₸</p>
+                    <p>{{ build.description }}</p>
+                    <button class="add-to-favorites"
+                            data-product="{{ build.name }}"
+                            data-price="{{ build.price }}"
+                            data-category="prebuilt">
+                        {{ _('Add to Favorites') }}
+                    </button>
+                    <button class="add-to-cart"
+                            data-product="{{ build.name }}"
+                            data-price="{{ build.price }}"
+                            data-category="prebuilt">
+                        {{ _('Add to Cart') }}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+{% endblock %}

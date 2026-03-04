@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Experts') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== ГЕРО-БАННЕР ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>{{ _('Experts') }}</h1>
+        <p>{{ _('Consultation with professionals who know their field') }}</p>
+    </div>
+</section>
+
+<!-- ===== НАШИ ЭКСПЕРТЫ ===== -->
+<section class="section" id="experts">
+    <div class="container">
+        <h2 class="section-title">{{ _('Our Experts') }}</h2>
+        <div class="experts-grid">
+            {% for expert in experts %}
+            <a href="{{ url_for('expert_detail', id=expert.id) }}" class="expert-card">
+                <img src="{{ url_for('static', filename='images/' + expert.photo_url) if expert.photo_url else 'https://randomuser.me/api/portraits/men/32.jpg' }}" alt="{{ expert.name }}" class="expert-photo">
+                <h3 class="expert-name">{{ expert.name }}</h3>
+                <p class="expert-bio">{{ expert.short_bio }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

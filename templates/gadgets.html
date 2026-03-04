@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Gadgets from SetupPro Experts') }}{% endblock %}
+
+{% block content %}
+
+<!-- ===== ГЕРО-БАННЕР ===== -->
+<section class="hero">
+    <div class="container">
+        <h1>{{ _('Gadgets from SetupPro Experts') }}</h1>
+        <p>{{ _('Only verified and recommended brands from leading manufacturers') }}</p>
+    </div>
+</section>
+
+<div class="container" style="padding:60px 0;">
+    <!-- Сетка для категорий -->
+    <div class="recommendations-grid">
+        <!-- Категория: Смартфоны -->
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <!-- Можно добавить иконку или общее изображение для категории -->
+                <img src="https://via.placeholder.com/300x200?text={{ _('Smartphones') }}" alt="{{ _('Smartphones') }}">
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ _('Smartphones') }}</h3>
+                <p style="color:#7f8c8d; font-size:0.9rem;">{{ _('Recommended by Experts') }}</p>
+                <!-- Кнопка "Посоветоваться с экспертом" -->
+                <a href="{{ url_for('experts') }}" class="btn">{{ _('Consult with an expert') }}</a>
+            </div>
+        </div>
+
+        <!-- Категория: Планшеты -->
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <img src="https://via.placeholder.com/300x200?text={{ _('Tablets') }}" alt="{{ _('Tablets') }}">
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ _('Tablets') }}</h3>
+                <p style="color:#7f8c8d; font-size:0.9rem;">{{ _('Recommended by Experts') }}</p>
+                <a href="{{ url_for('experts') }}" class="btn">{{ _('Consult with an expert') }}</a>
+            </div>
+        </div>
+
+        <!-- Категория: Ноутбуки -->
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <img src="https://via.placeholder.com/300x200?text={{ _('Laptops') }}" alt="{{ _('Laptops') }}">
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ _('Laptops') }}</h3>
+                <p style="color:#7f8c8d; font-size:0.9rem;">{{ _('Recommended by Experts') }}</p>
+                <a href="{{ url_for('experts') }}" class="btn">{{ _('Consult with an expert') }}</a>
+            </div>
+        </div>
+
+        <!-- Категория: Смарт-часы -->
+        <div class="recommendation-card">
+            <div class="recommendation-image">
+                <img src="https://via.placeholder.com/300x200?text={{ _('Smartwatches') }}" alt="{{ _('Smartwatches') }}">
+            </div>
+            <div class="recommendation-info">
+                <h3 class="recommendation-title">{{ _('Smartwatches') }}</h3>
+                <p style="color:#7f8c8d; font-size:0.9rem;">{{ _('Recommended by Experts') }}</p>
+                <a href="{{ url_for('experts') }}" class="btn">{{ _('Consult with an expert') }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

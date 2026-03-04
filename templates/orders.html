@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Order History') }}{% endblock %}
+
+{% block content %}
+<div class="hero" style="background: linear-gradient(135deg, #9b59b6, #8e44ad); color:white; padding:100px 0;">
+    <div class="container" style="text-align:center;">
+        <h1 style="font-size:3.5rem;">{{ _('Order History') }}</h1>
+        <p style="font-size:1.4rem;">{{ _('All your orders in one place') }}</p>
+    </div>
+</div>
+
+<div class="container" style="padding:60px 0;">
+    {% if orders %}
+        {% for order in orders %}
+        <div style="background:white; border-radius:12px; padding:25px; margin-bottom:20px; box-shadow:var(--shadow);">
+            <div style="display:flex; justify-content:space-between;">
+                <div>
+                    <h3 style="color:var(--dark);">{{ _('Order') }} #{{ order.id }}</h3>
+                    <p>{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+                    <p>{{ _('Status') }}: <strong>{{ {'pending':_('Pending'), 'paid':_('Paid'), 'shipped':_('Shipped'), 'delivered':_('Delivered'), 'cancelled':_('Cancelled')}[order.status] }}</strong></p>
+                </div>
+                <div style="text-align:right;">
+                    <p style="font-size:1.3rem; font-weight:bold; color:var(--primary);">{{ order.total_price|int }} ₸</p>
+                    <p>{{ order.items_count }} {{ _('items') }}</p>
+                    <a href="{{ url_for('order_detail', order_id=order.id) }}" class="btn" style="padding:8px 16px; font-size:0.9rem;">{{ _('Details') }}</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align:center; padding:60px; background:white; border-radius:12px; box-shadow:var(--shadow);">
+            <h2 style="color:var(--dark);">{{ _('You have no orders') }}</h2>
+            <p style="color:var(--text-light); margin:20px 0;">{{ _('Make your first order to see it here.') }}</p>
+            <a href="{{ url_for('build') }}" class="btn">{{ _('Go to product selection →') }}</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

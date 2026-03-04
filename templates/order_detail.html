@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Order') }} #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="hero" style="background: linear-gradient(135deg, #1abc9c, #16a085); color:white; padding:100px 0;">
+    <div class="container" style="text-align:center;">
+        <h1 style="font-size:3.5rem;">{{ _('Order') }} #{{ order.id }}</h1>
+        <p style="font-size:1.4rem;">{{ _('Status') }}: {{ {'pending':_('Pending'), 'paid':_('Paid'), 'shipped':_('Shipped'), 'delivered':_('Delivered'), 'cancelled':_('Cancelled')}[order.status] }}</p>
+    </div>
+</div>
+
+<div class="container" style="padding:60px 0;">
+    <div style="background:white; border-radius:12px; padding:40px; box-shadow:var(--shadow);">
+        <h2 style="text-align:center; margin-bottom:30px; color:var(--dark);">{{ _('Order Details') }}</h2>
+
+        <div style="margin-bottom:30px;">
+            {% for item in items %}
+            <div style="display:flex; justify-content:space-between; padding:15px 0; border-bottom:1px solid #eee;">
+                <div>
+                    <h3>{{ item.product_name }}</h3>
+                    <p>{{ item.quantity }} {{ _('pcs') }} × {{ item.price }} ₸</p>
+                </div>
+                <p style="font-weight:bold;">{{ (item.price * item.quantity)|int }} ₸</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align:center; font-size:1.5rem; font-weight:bold; margin:20px 0; color:var(--primary);">
+            {{ _('Total') }}: {{ order.total_price|int }} ₸
+        </div>
+
+        <div style="margin-top:40px; padding:20px; background:var(--bg); border-radius:8px;">
+            <h3>{{ _('Delivery Details') }}</h3>
+            <p><strong>{{ _('Address') }}:</strong> {{ order.address }}</p>
+            <p><strong>{{ _('Phone') }}:</strong> {{ order.phone }}</p>
+            <p><strong>{{ _('Date') }}:</strong> {{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

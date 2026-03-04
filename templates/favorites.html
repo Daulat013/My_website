@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Favoriler{% endblock %}
+
+{% block content %}
+<div class="hero" style="background: linear-gradient(135deg, #e74c3c, #c0392b); color:white; padding:100px 0;">
+    <div class="container" style="text-align:center;">
+        <h1 style="font-size:3.5rem;">Favorileriniz</h1>
+        <p style="font-size:1.4rem;">Burada favorilere eklediğiniz öğeleri yönetebilirsiniz</p>
+    </div>
+</div>
+
+<div class="container" style="padding:60px 0;">
+    {% if favorites %}
+        <div class="recommendations-grid">
+            {% for item in favorites %}
+            <div class="recommendation-card">
+                <div class="recommendation-image">
+                    <img src="https://via.placeholder.com/300x200?text={{ item.product[:10] }}" alt="{{ item.product }}">
+                </div>
+                <div class="recommendation-info">
+                    <h3 class="recommendation-title">{{ item.product }}</h3>
+                    <p class="recommendation-price">{{ item.price }} ₸</p>
+                    <p>Kategori: {{ item.category }}</p>
+                    <button class="add-to-favorites" onclick="removeFromFavorites({{ item.id }})">Favorilerden kaldır</button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align:center; padding:60px; background:white; border-radius:12px; box-shadow:var(--shadow);">
+            <h2 style="color:var(--dark);">Favoriler boş</h2>
+            <p style="color:var(--text-light); margin:20px 0;">Favorilere ekleyin, burada görebilirsiniz.</p>
+            <a href="{{ url_for('build') }}" class="btn">Ürün seçime git →</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function removeFromFavorites(favId) {
+    fetch(`/api/favorites/${favId}`, { method: 'DELETE' })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                showNotification('Ürün favorilerden kaldırıldı');
+                location.reload();
+            } else {
+                showNotification('Kaldırma hatası');
+            }
+        });
+}
+</script>
+{% endblock %}
